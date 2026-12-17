@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropertySphere • Real Estate & Rental Lifecycle Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- AUTH OVERLAY (Login / Create Account) -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <div class="brand-badge">
+          <div class="brand-logo">PS</div>
+          <span>PropertySphere</span>
+        </div>
+        <div>
+          <h1>Smart Property Listings &amp; Rental Lifecycle</h1>
+          <p>Manage listings, site visits, tenant applications, conflict-free leases, rent payments, documents, and maintenance from one sleek platform.</p>
+          <div class="demo-creds">
+            <strong>Quick Demo Sign-In (click to autofill):</strong>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" data-email="owner@propertysphere.in" data-pass="Owner@123">Owner</button>
+              <button type="button" class="demo-chip" data-email="tenant@propertysphere.in" data-pass="Tenant@123">Tenant</button>
+              <button type="button" class="demo-chip" data-email="broker@propertysphere.in" data-pass="Broker@123">Broker</button>
+              <button type="button" class="demo-chip" data-email="facility@propertysphere.in" data-pass="Facility@123">Facility Mgr</button>
+              <button type="button" class="demo-chip" data-email="admin@propertysphere.in" data-pass="Admin@123">Admin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+          <button type="button" id="tabRegister" class="auth-tab">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Sign In to PropertySphere</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="e.g. Ayush Kumar" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="regPhone" placeholder="+91 98100 00000" />
+          </div>
+          <div class="form-group">
+            <label>Select Role</label>
+            <select id="regRole">
+              <option value="tenant">Tenant / Prospective Renter</option>
+              <option value="owner">Property Owner</option>
+              <option value="broker">Broker / Agent</option>
+              <option value="facility_manager">Facility Manager</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password (min 6 chars)</label>
+            <input type="password" id="regPassword" minlength="6" placeholder="Create a strong password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Create My Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-badge">
+        <div class="brand-logo">PS</div>
+        <span>PropertySphere</span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+        <button class="nav-btn" data-view="properties">🏠 Properties</button>
+        <button class="nav-btn" data-view="visits">📅 Inquiries &amp; Visits</button>
+        <button class="nav-btn" data-view="leases">📄 Applications &amp; Leases</button>
+        <button class="nav-btn" data-view="payments">💳 Rent &amp; Payments</button>
+        <button class="nav-btn" data-view="maintenance">🛠️ Maintenance</button>
+        <button class="nav-btn" data-view="documents">🗂️ Documents</button>
+        <button class="nav-btn" data-view="audit">🛡️ Audit Logs</button>
+      </nav>
+
+      <div class="user-card">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">PS</div>
+          <div>
+            <div class="user-name" id="userName">Guest</div>
+            <div class="user-role" id="userRole">Not Signed In</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-danger btn-sm btn-block">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard Overview</h2>
+          <div class="topbar-sub" id="pageSub">Real-time rental lifecycle analytics &amp; portfolio health</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnQuickMaintenance">+ Raise Ticket</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenAddProp">+ List Property</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:18px;">
+          <div class="panel">
+            <div class="panel-header"><h3>Portfolio Occupancy &amp; Status</h3></div>
+            <div id="analyticsBars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Recent Platform Activity</h3></div>
+            <div id="dashboardActivity"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROPERTIES VIEW -->
+      <section id="view-properties" class="view">
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Search city, title, locality..." />
+          <select id="typeFilter">
+            <option value="">All Property Types</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+            <option value="Studio">Studio</option>
+          </select>
+          <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="available">Available</option>
+            <option value="leased">Leased</option>
+          </select>
+        </div>
+        <div id="propertiesGrid" class="prop-grid"></div>
+      </section>
+
+      <!-- INQUIRIES & VISITS VIEW -->
+      <section id="view-visits" class="view">
+        <div class="panel">
+          <div class="panel-header"><h3>Property Inquiries</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Property</th><th>Name</th><th>Message</th><th>Status</th><th>Date</th></tr></thead><tbody id="inquiriesTable"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h3>Scheduled Site Visits</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Property</th><th>Visitor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="visitsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- APPLICATIONS & LEASES VIEW -->
+      <section id="view-leases" class="view">
+        <div class="panel">
+          <div class="panel-header"><h3>Tenant Applications</h3><span class="badge badge-blue">Approving prevents overlapping leases</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Property</th><th>Applicant</th><th>Monthly Income</th><th>Move-in</th><th>Status</th><th>Action</th></tr></thead><tbody id="applicationsTable"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h3>Active &amp; Past Leases</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Property</th><th>Tenant</th><th>Term</th><th>Rent / mo</th><th>Deposit</th><th>Status</th></tr></thead><tbody id="leasesTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS VIEW -->
+      <section id="view-payments" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Rent Payments (Sandbox Ledger)</h3>
+            <button class="btn btn-primary btn-sm" id="btnOpenPayRent">+ Pay Rent</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Txn ID</th><th>Tenant</th><th>Month</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- MAINTENANCE VIEW -->
+      <section id="view-maintenance" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Maintenance Requests</h3>
+            <button class="btn btn-primary btn-sm" id="btnOpenAddMaint">+ New Request</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Issue</th><th>Property</th><th>Category</th><th>Priority</th><th>Reported By</th><th>Status</th><th>Action</th></tr></thead><tbody id="maintenanceTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS VIEW -->
+      <section id="view-documents" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Secure Documents Vault</h3>
+            <button class="btn btn-primary btn-sm" id="btnOpenAddDoc">+ Add Document</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Uploaded By</th><th>Size</th><th>Date</th></tr></thead><tbody id="documentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- AUDIT VIEW -->
+      <section id="view-audit" class="view">
+        <div class="panel">
+          <div class="panel-header"><h3>Audit &amp; Incident Logs</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Action</th><th>Actor</th><th>Detail</th><th>Timestamp</th></tr></thead><tbody id="auditTable"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD PROPERTY -->
+  <div class="modal-backdrop" id="modalAddProp">
+    <div class="modal">
+      <div class="modal-header"><h3>List a New Property</h3><button class="modal-close" data-close="modalAddProp">&times;</button></div>
+      <form id="addPropForm">
+        <div class="form-group"><label>Property Title</label><input id="propTitle" required placeholder="e.g. Royal Crest 2BHK" /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label>City</label><input id="propCity" required placeholder="Noida" /></div>
+          <div class="form-group"><label>Locality</label><input id="propLocality" placeholder="Sector 75" /></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="form-group"><label>Type</label><select id="propType"><option>Apartment</option><option>Villa</option><option>Studio</option></select></div>
+          <div class="form-group"><label>BHK</label><input id="propBhk" type="number" value="2" min="1" /></div>
+          <div class="form-group"><label>Area (sq.ft)</label><input id="propArea" type="number" value="1250" /></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label>Monthly Rent (₹)</label><input id="propRent" type="number" required placeholder="32000" /></div>
+          <div class="form-group"><label>Security Deposit (₹)</label><input id="propDeposit" type="number" placeholder="64000" /></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="propDesc" rows="2" placeholder="Highlight key features..."></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INQUIRE / VISIT / APPLY -->
+  <div class="modal-backdrop" id="modalAction">
+    <div class="modal">
+      <div class="modal-header"><h3 id="modalActionTitle">Property Action</h3><button class="modal-close" data-close="modalAction">&times;</button></div>
+      <div id="modalActionBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MAINTENANCE -->
+  <div class="modal-backdrop" id="modalAddMaint">
+    <div class="modal">
+      <div class="modal-header"><h3>Raise Maintenance Ticket</h3><button class="modal-close" data-close="modalAddMaint">&times;</button></div>
+      <form id="addMaintForm">
+        <div class="form-group"><label>Property</label><select id="maintProp"></select></div>
+        <div class="form-group"><label>Issue Title</label><input id="maintTitle" required placeholder="e.g. Bathroom tap leaking" /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label>Category</label><select id="maintCat"><option>Plumbing</option><option>Electrical</option><option>HVAC</option><option>General</option></select></div>
+          <div class="form-group"><label>Priority</label><select id="maintPri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="maintDesc" rows="3" placeholder="Describe the issue..."></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Ticket</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAY RENT -->
+  <div class="modal-backdrop" id="modalPayRent">
+    <div class="modal">
+      <div class="modal-header"><h3>Record Rent Payment (Sandbox)</h3><button class="modal-close" data-close="modalPayRent">&times;</button></div>
+      <form id="payRentForm">
+        <div class="form-group"><label>Select Active Lease</label><select id="payLease" required></select></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label>Billing Month</label><input type="month" id="payMonth" value="2026-12" required /></div>
+          <div class="form-group"><label>Method</label><select id="payMethod"><option>UPI Sandbox</option><option>NetBanking Sandbox</option><option>Card Sandbox</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Sandbox Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DOCUMENT -->
+  <div class="modal-backdrop" id="modalAddDoc">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Document Record</h3><button class="modal-close" data-close="modalAddDoc">&times;</button></div>
+      <form id="addDocForm">
+        <div class="form-group"><label>Document Title</label><input id="docTitle" required placeholder="e.g. Tenant KYC Verification" /></div>
+        <div class="form-group"><label>Category</label><select id="docCat"><option>Lease</option><option>KYC</option><option>Ownership</option><option>Receipt</option></select></div>
+        <div class="form-group"><label>Property</label><select id="docProp"></select></div>
+        <button type="submit" class="btn btn-primary btn-block">Save Document</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

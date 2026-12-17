@@ -1,0 +1,371 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Aarav Sharma",
+      "email": "owner@propertysphere.in",
+      "password": "fb262acee950385c8631881c87947027:8d872bfbc4edc898822efc6b3cc4286b1eed90e5b12cce57b601a1cb89b295eaa7387c5c862ca5409d4f99fcace3c837f58d72a9e9215f9705039a589532e08e",
+      "role": "owner",
+      "phone": "+91 98100 11223",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "u2",
+      "name": "Priya Verma",
+      "email": "broker@propertysphere.in",
+      "password": "ed4428e871e5b4416d1bead0526353ae:240976c4f582f913bb210f440be8ef1358385445d9fe15c1ff0a811b32465e5f60fe059b68db5ce50507aa96608761bb80e4fd03f78bf890ca6fd818e7e2cb64",
+      "role": "broker",
+      "phone": "+91 98100 22334",
+      "createdAt": "2026-01-12T10:00:00Z"
+    },
+    {
+      "id": "u3",
+      "name": "Rohan Mehta",
+      "email": "tenant@propertysphere.in",
+      "password": "7ff429a73de193425e489a888cf1858a:5896cf8e0b81450542a9f338429ccd62d8b3bed3d3b7eef5ea45dfb826ad5de2b535c982558317360d8e2970526cbe5db9716282d8be8fe39327a3fd1156959f",
+      "role": "tenant",
+      "phone": "+91 98100 33445",
+      "createdAt": "2026-01-15T10:00:00Z"
+    },
+    {
+      "id": "u4",
+      "name": "Vikram Singh",
+      "email": "facility@propertysphere.in",
+      "password": "b7c26ecd3da861d3ec6ce9e1f404396d:56c02a0fe0b89bad9c2f1a784317a37996d60b3ee6aac10e23d303256ac5d031afca9cf82a98dfc23b3f904032f4d6163b3ef291c1fb54ee669837b2d1c9a45d",
+      "role": "facility_manager",
+      "phone": "+91 98100 44556",
+      "createdAt": "2026-01-18T10:00:00Z"
+    },
+    {
+      "id": "u5",
+      "name": "Ananya Nair",
+      "email": "admin@propertysphere.in",
+      "password": "46f5acec26ce93aa651320d5ed08ce15:7c7cda089c72f6ac34004c8e0d96ff86383fb255246d71c9b6eedac1753c9085a030832f370acdce8cbc3b2d698d80febd93d15c38ec92cc83fd5d8546f969fc",
+      "role": "admin",
+      "phone": "+91 98100 55667",
+      "createdAt": "2026-01-05T10:00:00Z"
+    },
+    {
+      "id": "u-0ae61c7d",
+      "name": "Vampire",
+      "email": "ayush123@gmail.com",
+      "password": "b2a86a3e5067eb19b1c82bba850731ab:adc3030fcfa6f98f66cacf48b733ba2c79bba41487a6dee955ae5f173a8380d754430800cd39a12f1a39c65f5193b86e8e97c87e2715165b01a20835f2eecfa4",
+      "role": "owner",
+      "phone": "6299360354",
+      "createdAt": "2026-12-17T20:43:22.505Z"
+    }
+  ],
+  "properties": [
+    {
+      "id": "p-8b4a52",
+      "title": "vampirejdj",
+      "city": "noida",
+      "locality": "556",
+      "type": "Apartment",
+      "bhk": 2,
+      "areaSqFt": 1250,
+      "rent": 25000,
+      "deposit": 2000,
+      "status": "available",
+      "ownerId": "u-0ae61c7d",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Parking",
+        "Security",
+        "Power Backup"
+      ],
+      "description": "fohodhoghwjspz"
+    },
+    {
+      "id": "p1",
+      "title": "Emerald Heights 3BHK",
+      "city": "Noida",
+      "locality": "Sector 62",
+      "type": "Apartment",
+      "bhk": 3,
+      "areaSqFt": 1650,
+      "rent": 38000,
+      "deposit": 76000,
+      "status": "available",
+      "ownerId": "u1",
+      "lat": 28.6279,
+      "lng": 77.3649,
+      "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Parking",
+        "Gym",
+        "Power Backup",
+        "Lift",
+        "24x7 Security"
+      ],
+      "description": "Spacious corner 3BHK apartment with balcony overlooking central park, modular kitchen, and metro connectivity."
+    },
+    {
+      "id": "p2",
+      "title": "Skyline Residency Studio",
+      "city": "Gurugram",
+      "locality": "DLF Phase 4",
+      "type": "Studio",
+      "bhk": 1,
+      "areaSqFt": 620,
+      "rent": 24000,
+      "deposit": 48000,
+      "status": "leased",
+      "ownerId": "u1",
+      "lat": 28.4675,
+      "lng": 77.0816,
+      "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Wi-Fi",
+        "Furnished",
+        "AC",
+        "Security"
+      ],
+      "description": "Modern fully-furnished studio close to CyberHub and Galleria Market, ideal for working professionals."
+    },
+    {
+      "id": "p3",
+      "title": "Palm Grove Villa",
+      "city": "Bengaluru",
+      "locality": "Indiranagar",
+      "type": "Villa",
+      "bhk": 4,
+      "areaSqFt": 2800,
+      "rent": 95000,
+      "deposit": 190000,
+      "status": "available",
+      "ownerId": "u1",
+      "lat": 12.9784,
+      "lng": 77.6408,
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Private Garden",
+        "Covered Parking",
+        "Solar",
+        "Clubhouse"
+      ],
+      "description": "Gated community luxury villa with private lawn, home office space, and rain-water harvesting."
+    },
+    {
+      "id": "p4",
+      "title": "Harbour View 2BHK",
+      "city": "Mumbai",
+      "locality": "Powai",
+      "type": "Apartment",
+      "bhk": 2,
+      "areaSqFt": 1120,
+      "rent": 62000,
+      "deposit": 150000,
+      "status": "available",
+      "ownerId": "u1",
+      "lat": 19.1176,
+      "lng": 72.906,
+      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Lake View",
+        "Swimming Pool",
+        "Gym",
+        "Intercom"
+      ],
+      "description": "High-floor 2BHK with serene lake view, Italian marble flooring, and easy access to business parks."
+    },
+    {
+      "id": "p5",
+      "title": "Greenfield Tech Loft",
+      "city": "Pune",
+      "locality": "Hinjewadi",
+      "type": "Apartment",
+      "bhk": 2,
+      "areaSqFt": 1080,
+      "rent": 28500,
+      "deposit": 60000,
+      "status": "available",
+      "ownerId": "u1",
+      "lat": 18.5913,
+      "lng": 73.7389,
+      "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Co-working Space",
+        "EV Charging",
+        "Lift",
+        "Security"
+      ],
+      "description": "Bright contemporary 2BHK minutes from IT parks with dedicated work-from-home nook."
+    },
+    {
+      "id": "p6",
+      "title": "Heritage Courtyard Flat",
+      "city": "Hyderabad",
+      "locality": "Jubilee Hills",
+      "type": "Apartment",
+      "bhk": 3,
+      "areaSqFt": 1850,
+      "rent": 52000,
+      "deposit": 104000,
+      "status": "available",
+      "ownerId": "u1",
+      "lat": 17.4319,
+      "lng": 78.4071,
+      "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+      "amenities": [
+        "Parking",
+        "Power Backup",
+        "Garden",
+        "Pet Friendly"
+      ],
+      "description": "Sunlit 3BHK in a quiet tree-lined lane with spacious balconies and premium fittings."
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq1",
+      "propertyId": "p1",
+      "userId": "u3",
+      "name": "Rohan Mehta",
+      "message": "Interested in a weekend visit for the 3BHK.",
+      "status": "open",
+      "createdAt": "2026-12-01T11:30:00Z"
+    }
+  ],
+  "visits": [
+    {
+      "id": "v1",
+      "propertyId": "p1",
+      "userId": "u3",
+      "visitorName": "Rohan Mehta",
+      "date": "2026-12-20",
+      "time": "11:00",
+      "status": "scheduled",
+      "createdAt": "2026-12-02T09:00:00Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-bec077",
+      "propertyId": "p-8b4a52",
+      "userId": "u-0ae61c7d",
+      "applicantName": "Vampire",
+      "monthlyIncome": 120000,
+      "moveInDate": "2027-01-01",
+      "status": "pending",
+      "createdAt": "2026-12-17T20:44:10.328Z"
+    },
+    {
+      "id": "app1",
+      "propertyId": "p4",
+      "userId": "u3",
+      "applicantName": "Rohan Mehta",
+      "monthlyIncome": 185000,
+      "moveInDate": "2027-01-01",
+      "status": "pending",
+      "createdAt": "2026-12-05T14:20:00Z"
+    }
+  ],
+  "leases": [
+    {
+      "id": "l1",
+      "propertyId": "p2",
+      "tenantId": "u3",
+      "tenantName": "Rohan Mehta",
+      "startDate": "2026-06-01",
+      "endDate": "2027-05-31",
+      "monthlyRent": 24000,
+      "deposit": 48000,
+      "status": "active",
+      "eSigned": true,
+      "createdAt": "2026-05-25T10:00:00Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay1",
+      "leaseId": "l1",
+      "propertyId": "p2",
+      "tenantName": "Rohan Mehta",
+      "amount": 24000,
+      "month": "2026-12",
+      "method": "UPI Sandbox",
+      "txnId": "TXN-PS-884120",
+      "status": "paid",
+      "paidAt": "2026-12-03T12:15:00Z"
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "m1",
+      "propertyId": "p2",
+      "title": "AC Cooling Low",
+      "category": "HVAC",
+      "priority": "medium",
+      "description": "Living room split AC needs gas refill check.",
+      "reportedBy": "Rohan Mehta",
+      "status": "in_progress",
+      "createdAt": "2026-12-10T08:45:00Z"
+    },
+    {
+      "id": "m2",
+      "propertyId": "p1",
+      "title": "Kitchen Tap Minor Leak",
+      "category": "Plumbing",
+      "priority": "low",
+      "description": "Slow drip from sink mixer valve.",
+      "reportedBy": "Aarav Sharma",
+      "status": "open",
+      "createdAt": "2026-12-12T16:00:00Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d1",
+      "propertyId": "p2",
+      "title": "Lease Agreement - Skyline Studio (2026-27)",
+      "category": "Lease",
+      "ownerRole": "tenant",
+      "uploadedBy": "Ananya Nair",
+      "fileSize": "420 KB",
+      "createdAt": "2026-05-26T10:00:00Z"
+    },
+    {
+      "id": "d2",
+      "propertyId": "p1",
+      "title": "Property Ownership Deed - Emerald Heights",
+      "category": "Ownership",
+      "ownerRole": "owner",
+      "uploadedBy": "Aarav Sharma",
+      "fileSize": "1.2 MB",
+      "createdAt": "2026-02-14T10:00:00Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log-d71c5156",
+      "action": "APPLICATION_SUBMITTED",
+      "actor": "Vampire",
+      "detail": "Applied for property p-8b4a52.",
+      "time": "2026-12-17T20:44:10.328Z"
+    },
+    {
+      "id": "log-70895945",
+      "action": "PROPERTY_ADDED",
+      "actor": "Vampire",
+      "detail": "Listed \"vampirejdj\" in noida.",
+      "time": "2026-12-17T20:43:58.123Z"
+    },
+    {
+      "id": "log-ffce96df",
+      "action": "USER_REGISTER",
+      "actor": "Vampire",
+      "detail": "Created owner account (ayush123@gmail.com).",
+      "time": "2026-12-17T20:43:22.506Z"
+    },
+    {
+      "id": "log1",
+      "action": "SYSTEM_SEED",
+      "actor": "System",
+      "detail": "PropertySphere initial dataset loaded (no Docker mode).",
+      "time": "2026-12-18T02:00:00Z"
+    }
+  ]
+}
